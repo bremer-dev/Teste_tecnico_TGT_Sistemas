@@ -113,7 +113,7 @@ def estoque_interativo(estoque_path: str) -> None:
         if tipo == 'entrada':
             produto['estoque'] = int(produto.get('estoque', 0)) + quantidade
         else:
-            # permite estoque negativo conforme especificado
+            # permiti estoque negativo, -1 em diante.
             produto['estoque'] = int(produto.get('estoque', 0)) - quantidade
 
         print('\n--- Movimentação registrada ---')
@@ -123,7 +123,7 @@ def estoque_interativo(estoque_path: str) -> None:
         print(f"Tipo: {tipo}  Quantidade: {quantidade}")
         print(f"Estoque final: {produto['estoque']}\n")
 
-        # conforme enunciado: não salvamos automaticamente, apenas retornamos o estoque final
+        # só retorna o estoque final, nao salva.
 
 
 def calcular_juros(valor: Decimal, vencimento: date, hoje: date | None = None, taxa_diaria: Decimal = Decimal('0.025')) -> Dict[str, Any]:
@@ -175,12 +175,12 @@ def cli() -> None:
             print(f"Valor final: {format_currency(res['total'])}")
             return
 
-        # modo interativo
+        # modo de interaçao
         valor_raw = input('Valor (ex: 1234.56): ').strip()
         venc_raw = input('Data de vencimento (DD-MM-YYYY): ').strip()
         try:
             valor = Decimal(str(valor_raw))
-            # aceitar formato DD-MM-YYYY no modo interativo
+            # aqui formatei pro DD-MM-YYYY
             venc = datetime.strptime(venc_raw, '%d-%m-%Y').date()
         except Exception as e:
             print(f"Entrada inválida: {e}")
