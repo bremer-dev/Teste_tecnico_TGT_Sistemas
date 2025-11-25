@@ -104,4 +104,4 @@ python -m unittest discover -v
 	- `python main.py --estoque-interativo data/estoque.json` (mostre criação de movimento)
 	- `python main.py --juros --valor 1000.00 --vencimento 2025-11-10` (mostre cálculo de juros)
 
-Se quiser que eu gere um roteiro de apresentação (script com o que dizer em ~3 minutos), eu preparo em seguida.
+Se quiser, gere um roteiro de apresentação (script com o que dizer em ~3 minutos) usando este repositório como referência.
